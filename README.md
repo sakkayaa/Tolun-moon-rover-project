@@ -8,6 +8,8 @@ A fully autonomous lunar exploration and navigation system powered by real NASA 
 
 ---
 
+
+
 ## The Problem
 
 Current lunar rovers have to wait for instructions from Earth:
@@ -37,6 +39,8 @@ A two-layer approach not used by any current lunar rover:
 - Autonomous route changes without waiting for instructions from Earth
 - Bypasses the 1.3-second communication delay
 
+
+
 ## Fully Autonomous Exploration Loop
 
 ```text
@@ -50,6 +54,8 @@ BASE --> Select Target --> Calculate Route --> Travel to Target
 
 All Earth has to do is press **Start**. The rest is fully autonomous.
 
+
+
 ## Technical Stack
 
 - **Data:** Real NASA LOLA DEM elevation data (not simulated)
@@ -58,6 +64,8 @@ All Earth has to do is press **Start**. The rest is fully autonomous.
 - **Obstacle Detection:** Front-camera detection and local route recalculation
 - **Backend:** Python / Flask
 - **Frontend:** Vanilla JS / Three.js / NASA WMTS
+
+
 
 ## Installation
 
@@ -78,6 +86,8 @@ python app.py
 ```
 
 Open `http://localhost:5001` in your browser.
+
+
 
 ## Alignment with the National Space Program
 
