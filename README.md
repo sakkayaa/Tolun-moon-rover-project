@@ -1,91 +1,93 @@
-# Ay Kesif Sistemi - Otonom Lunar Navigasyon Platformu
+# Moon Exploration System — Autonomous Lunar Navigation Platform
 
-Gercek NASA verileriyle calisan, Dunya'dan bagimsiz karar alabilen tam otonom Ay kesif ve navigasyon sistemi.
+A fully autonomous lunar exploration and navigation system powered by real NASA data, capable of making decisions independently of Earth.
 
-**Canli Demo:** [https://tolun.kakbir.com](https://tolun.kakbir.com)
+**Live Demo:** [https://tolun.kakbir.com](https://tolun.kakbir.com)
 
-> TUA Astro Hackathon 2026 | Gorev: Ay Yuzeyi Icin Otonom Rota Optimizasyonu
+> TUA Astro Hackathon 2026 | Challenge: Autonomous Route Optimization for the Lunar Surface
 
 ---
 
-## Problem
+## The Problem
 
-Mevcut Ay rover'lari Dunya'dan komut beklemek zorunda:
+Current lunar rovers have to wait for instructions from Earth:
 
-| Rover | Ulke | Sonuc |
-|-------|------|-------|
-| Pragyan | Hindistan | 14 gunde 103 metre (her 5m'de 5 saat bekleme) |
-| Yutu-2 | Cin | 5 yilda 1.5 km |
-| VIPER | NASA | 450M$ harcanip iptal edildi |
+| Rover | Country | Result |
+|-------|---------|--------|
+| Pragyan | India | 103 meters in 14 days (waiting 5 hours every 5 meters) |
+| Yutu-2 | China | 1.5 km in 5 years |
+| VIPER | NASA | Canceled after $450 million was spent |
 
-Ay'da GPS yok, iletisim 1.3 saniye gecikmeli ve uydudan gorunmeyen 30 cm'lik bir kaya rover'i devirebilir.
+There is no GPS on the Moon. Communication has a 1.3-second delay, and a 30 cm rock hidden from satellite view could overturn a rover.
 
-## Cozum: Iki Katmanli Algilama Mimarisi
+## The Solution: A Two-Layer Sensing Architecture
 
-Mevcut hicbir Ay rover'inda bulunmayan iki katmanli yaklasim:
+A two-layer approach not used by any current lunar rover:
 
-### Katman 1 - Uydu Gozu (Makro Planlama)
-- NASA Moon Trek WMTS uydu goruntuleri
-- NASA LOLA Lazer Altimetre gercek yukseklik verileri
-- Otomatik krater tespiti
-- A* algoritmasi ile egim bazli guvenli rota planlama
+### Layer 1 — The Satellite View (Macro Planning)
 
-### Katman 2 - Rover On Kamerasi (Mikro Karar)
-- Uydu cozunurlugunde gorunmeyen kucuk engelleri gercek zamanli algilama
-- Dunya'dan komut beklemeden otonom rota degisikligi
-- 1.3 sn iletisim gecikmesini tamamen bypass etme
+- NASA Moon Trek WMTS satellite imagery
+- Real elevation data from NASA’s LOLA laser altimeter
+- Automatic crater detection
+- Slope-based safe route planning with the A* algorithm
 
-## Tam Otonom Kesif Dongusu
+### Layer 2 — The Rover’s Front Camera (Micro Decisions)
 
+- Real-time detection of small obstacles that are not visible at satellite resolution
+- Autonomous route changes without waiting for instructions from Earth
+- Bypasses the 1.3-second communication delay
+
+## Fully Autonomous Exploration Loop
+
+```text
+BASE --> Select Target --> Calculate Route --> Travel to Target
+  ^                                               |
+  |                                          Detect & Avoid
+  |                                            Obstacles
+  |                                               |
+  +-- Archive Route <-- Return to Base <-- Explore & Record
 ```
-BASE --> Hedef Sec --> Rota Hesapla --> Hedefe Git
- ^                                        |
- |                                   Engel Tespit
- |                                   & Kacinma
- |                                        |
- +-- Rota Arsivle <-- Base'e Don <-- Kesfet & Kaydet
-```
 
-Dunya'dan sadece "Basla" tusuna basilmasi yeterli. Gerisi tamamen otonom.
+All Earth has to do is press **Start**. The rest is fully autonomous.
 
-## Teknik Altyapi
+## Technical Stack
 
-- **Veri:** Gercek NASA LOLA DEM yukseklik verileri (simulasyon degil)
-- **3D Arazi:** 200x200 cozunurlukte Three.js dijital ikiz
-- **Pathfinding:** A* algoritmasi ile egim analizi ve rota optimizasyonu
-- **Engel Tespiti:** On kamera algilama + yerel rota yeniden hesaplama
+- **Data:** Real NASA LOLA DEM elevation data (not simulated)
+- **3D Terrain:** Three.js digital twin at 200×200 resolution
+- **Pathfinding:** Slope analysis and route optimization with the A* algorithm
+- **Obstacle Detection:** Front-camera detection and local route recalculation
 - **Backend:** Python / Flask
 - **Frontend:** Vanilla JS / Three.js / NASA WMTS
 
-## Kurulum
+## Installation
 
 ```bash
-# Klonla
-git clone https://github.com/KULLANICI/moon.git
+# Clone the repository
+git clone https://github.com/USERNAME/moon.git
 cd moon
 
-# Sanal ortam
+# Create a virtual environment
 python3 -m venv venv
 source venv/bin/activate
 
-# Bagimliliklar
+# Install dependencies
 pip install flask flask-cors numpy Pillow noise scipy gunicorn
 
-# Calistir
+# Run the application
 python app.py
 ```
 
-Tarayicida `http://localhost:5001` adresini ac.
+Open `http://localhost:5001` in your browser.
 
-## Milli Uzay Programi Uyumu
+## Alignment with the National Space Program
 
-| Hedef | Katkimiz |
-|-------|----------|
-| 2027 - Sert Inis | Uydu analiz altyapisi inis noktasi secimi |
-| 2030 - Yumusak Inis | Rover navigasyon sistemi gorev yazilim omurgasi |
-| Sonrasi - Otonom Us | Kesintisiz kesif dongusu insansiz operasyonlar |
+| Goal | Our Contribution |
+|-------|------------------|
+| 2027 — Hard landing | Satellite analysis infrastructure for selecting landing sites |
+| 2030 — Soft landing | Core mission software for a rover navigation system |
+| Beyond — Autonomous outpost | Continuous exploration loop for uncrewed operations |
 
-Acik kaynak NASA verileri ile calisir. TUA / GOKTURK entegrasyonuna hazir.
+Runs on open NASA data. Ready for TUA / GÖKTÜRK integration.
 
 ---
 
